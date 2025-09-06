@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS Day 1 - Projects</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f9f9f9;
+    }
+    .card {
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      max-width: 400px;
+      text-align: center;
+      transition: transform 0.2s ease-in-out;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card1 { background: #ffe6e6; }
+    .card2 { background: #e6f7ff; }
+    .card3 { background: #e6ffe6; }
+    .card4 { background: #fff5e6; }
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    ul li {
+      margin: 8px 0;
+      padding: 6px;
+      background: #f1f1f1;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    button {
+      padding: 6px 12px;
+      margin: 5px;
+      border: none;
+      border-radius: 6px;
+      background: #007BFF;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .delete-btn {
+      background: red;
+      margin-left: 10px;
+    }
+    .delete-btn:hover {
+      background: darkred;
+    }
+    #count {
+      font-size: 28px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body> 
+
+  <!-- =========================project 1========================= -->
+  <div class="card card1">
+    <h2>Project 1: Add Items to a List</h2>
+    <input id="inp" placeholder="Type something...">
+    <button onclick="add()">Add</button>
+    <ul id="list"></ul>
+  </div>
+
+  <script>
+    function add(){
+      if(inp.value.trim()!=""){
+        let li=document.createElement("li");
+        li.textContent=inp.value;
+        let del=document.createElement("button");
+        del.textContent="❌";
+        del.classList.add("delete-btn");
+        del.onclick=()=>li.remove();
+        li.appendChild(del);
+        list.appendChild(li);
+        inp.value="";
+      }
+    }
+    inp.addEventListener("keyup", e=>{
+      if(e.key==="Enter") add();
+    });
+  </script> 
+
+  <!-- =========================project 2========================== -->
+  <div class="card card2">
+    <h2>Project 2: Random Background Color</h2>
+    <button onclick="changeColor()">Change Color</button>
+    <p id="colorName"></p>
+  </div>
+
+  <script>
+    function changeColor(){
+      let colors=["red","blue","green","yellow","pink"];
+      let randomIndex=Math.floor(Math.random()*colors.length);
+      let chosen=colors[randomIndex];
+      document.body.style.backgroundColor=chosen;
+      colorName.innerText="Current Color: "+chosen;
+    }
+  </script>
+
+  <!-- =========================project 3=========================== -->
+  <div class="card card3">
+    <h2>Project 3: Simple Image Toggle</h2>
+    <img id="myImg" src="1.jpg" width="200" style="border-radius:8px">
+    <p id="status">Image 1 of 3</p>
+    <br>
+    <button id="toggleBtn">Toggle Image</button>
+  </div>
+
+  <script>
+    const images=["1.jpg","2.jpg","3.jpg"];
+    let index=0;
+    const img=document.getElementById("myImg");
+    const btn=document.getElementById("toggleBtn");
+    const status=document.getElementById("status");
+    function updateImage(){
+      img.src=images[index];
+      status.innerText=`Image ${index+1} of ${images.length}`;
+    }
+    btn.addEventListener("click", ()=>{
+      index=(index+1)%images.length;
+      updateImage();
+    });
+    setInterval(()=>{
+      index=(index+1)%images.length;
+      updateImage();
+    },3000);
+  </script>
+
+  <!-- =========================project 4=========================== -->
+  <div class="card card4">
+    <h2>Project 4: Mini Counter</h2>
+    <h3>Number: <span id="count">0</span></h3>
+    <button id="minus">-</button>
+    <button id="plus">+</button>
+    <button id="reset">Reset</button>
+  </div>
+
+  <script>
+    let count=0;
+    const display=document.getElementById("count");
+    function updateDisplay(){
+      display.innerText=count;
+      if(count<0) display.style.color="red";
+      else if(count>0) display.style.color="green";
+      else display.style.color="black";
+    }
+    document.getElementById("plus").addEventListener("click", ()=>{
+      count++;
+      updateDisplay();
+    });
+    document.getElementById("minus").addEventListener("click", ()=>{
+      count--;
+      updateDisplay();
+    });
+    document.getElementById("reset").addEventListener("click", ()=>{
+      count=0;
+      updateDisplay();
+    });
+  </script>
+
+</body>
+</html>
